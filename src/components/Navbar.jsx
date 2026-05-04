@@ -1,51 +1,214 @@
-import { useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { AuthContext } from '../context/AuthContext';
-import { FaUtensils, FaUserCircle } from 'react-icons/fa';
+import { useContext, useState, useRef, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
+import {
+  FaUtensils,
+  FaUserCircle,
+  FaBars,
+  FaTimes,
+} from "react-icons/fa";
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  const profileRef = useRef(null);
+
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate("/login");
+    setProfileOpen(false);
+    setMenuOpen(false);
   };
+
+  // Close profile dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target)
+      ) {
+        setProfileOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-        <Link to="/" className="flex items-center text-primary font-bold text-2xl tracking-tight">
+        
+        {/* Logo */}
+        <Link
+          to="/"
+          className="flex items-center text-orange-500 font-bold text-xl md:text-2xl"
+        >
           <FaUtensils className="mr-2" />
           RecipeShare
         </Link>
-        <div className="flex items-center space-x-6">
-          <Link to="/" className="text-gray-600 hover:text-primary transition">Discover</Link>
+
+        {/* Desktop Menu */}
+        <div className="hidden md:flex items-center space-x-6">
+          <Link
+            to="/"
+            className="text-gray-600 hover:text-orange-500 transition"
+          >
+            Discover
+          </Link>
+
           {user ? (
             <>
-              <Link to="/recipe/new" className="text-gray-600 hover:text-primary transition">Share Recipe</Link>
-              <Link to="/meal-planner" className="text-gray-600 hover:text-primary transition">Meal Planner</Link>
-              <div className="relative group cursor-pointer inline-flex items-center space-x-2">
-                {user.profilePicture ? (
-                  <img src={user.profilePicture} alt="Profile" className="w-8 h-8 rounded-full border border-gray-200" />
-                ) : (
-                  <FaUserCircle className="w-8 h-8 text-gray-400" />
+              <Link
+                to="/recipe/new"
+                className="text-gray-600 hover:text-orange-500 transition"
+              >
+                Share Recipe
+              </Link>
+
+              <Link
+                to="/meal-planner"
+                className="text-gray-600 hover:text-orange-500 transition"
+              >
+                Meal Planner
+              </Link>
+
+              {/* Profile Dropdown */}
+              <div className="relative" ref={profileRef}>
+                <button
+                  onClick={() => setProfileOpen(!profileOpen)}
+                  className="flex items-center space-x-2"
+                >
+                  {user.profilePicture ? (
+                    <img
+                      src={user.profilePicture}
+                      alt="Profile"
+                      className="w-8 h-8 rounded-full border"
+                    />
+                  ) : (
+                    <FaUserCircle className="w-8 h-8 text-gray-400" />
+                  )}
+                  <span className="text-gray-800 font-medium">
+                    {user.username}
+                  </span>
+                </button>
+
+                {profileOpen && (
+                  <div className="absolute right-0 mt-2 w-44 bg-white border rounded-lg shadow-lg">
+                    <Link
+                      to="/profile"
+                      onClick={() => setProfileOpen(false)}
+                      className="block px-4 py-3 hover:bg-gray-50"
+                    >
+                      My Profile
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="w-full text-left px-4 py-3 text-red-500 hover:bg-gray-50"
+                    >
+                      Logout
+                    </button>
+                  </div>
                 )}
-                <span className="text-gray-800 font-medium">{user.username}</span>
-                <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition duration-200 invisible group-hover:visible origin-top-right">
-                  <Link to="/profile" className="block px-4 py-2 hover:bg-gray-50 hover:text-primary border-b border-gray-50">My Profile</Link>
-                  <button onClick={handleLogout} className="w-full text-left px-4 py-2 hover:bg-gray-50 text-red-500 rounded-b-md">Logout</button>
-                </div>
               </div>
             </>
           ) : (
             <>
-              <Link to="/login" className="text-gray-600 hover:text-primary font-medium transition">Login</Link>
-              <Link to="/register" className="bg-primary hover:bg-orange-600 text-white px-5 py-2 rounded-full font-medium transition shadow-sm">Sign Up</Link>
+              <Link
+                to="/login"
+                className="text-gray-600 hover:text-orange-500 transition"
+              >
+                Login
+              </Link>
+              <Link
+                to="/register"
+                className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-full"
+              >
+                Sign Up
+              </Link>
             </>
           )}
         </div>
+
+        {/* Mobile Hamburger */}
+        <button
+          className="md:hidden text-2xl text-gray-700"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <FaTimes /> : <FaBars />}
+        </button>
       </div>
+
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="md:hidden bg-white shadow-md px-4 pb-4 space-y-4">
+          <Link
+            to="/"
+            onClick={() => setMenuOpen(false)}
+            className="block text-gray-700"
+          >
+            Discover
+          </Link>
+
+          {user ? (
+            <>
+              <Link
+                to="/recipe/new"
+                onClick={() => setMenuOpen(false)}
+                className="block text-gray-700"
+              >
+                Share Recipe
+              </Link>
+
+              <Link
+                to="/meal-planner"
+                onClick={() => setMenuOpen(false)}
+                className="block text-gray-700"
+              >
+                Meal Planner
+              </Link>
+
+              <Link
+                to="/profile"
+                onClick={() => setMenuOpen(false)}
+                className="block text-gray-700"
+              >
+                My Profile
+              </Link>
+
+              <button
+                onClick={handleLogout}
+                className="block text-red-500"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className="block text-gray-700"
+              >
+                Login
+              </Link>
+
+              <Link
+                to="/register"
+                onClick={() => setMenuOpen(false)}
+                className="block bg-orange-500 text-white px-4 py-2 rounded-full text-center"
+              >
+                Sign Up
+              </Link>
+            </>
+          )}
+        </div>
+      )}
     </nav>
   );
 };
