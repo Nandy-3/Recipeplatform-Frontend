@@ -103,67 +103,61 @@ const RecipeForm = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 pb-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
       {/* Banner */}
-      <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl mt-6 h-64 md:h-80 flex items-center p-8 md:p-14 mb-10">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg"
-            alt=""
-            className="w-full h-full object-cover brightness-[0.35]"
-          />
-        </div>
+      <div className="relative rounded-3xl overflow-hidden shadow-xl mt-4 h-52 sm:h-64 md:h-80 flex items-center px-6 sm:px-10 md:px-14 mb-8">
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-slate-800/70 to-slate-900/80"></div>
 
         <div className="relative z-10 text-white">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-4 tracking-tight drop-shadow-md">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-3 leading-tight">
             Publish Your{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-rose-400">
               Recipe
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl font-medium opacity-90 max-w-xl">
-            Share your favorite dishes with the community and inspire others to cook.
+          <p className="text-sm sm:text-base md:text-lg opacity-90 max-w-xl">
+            Share your favorite dishes with food lovers around the world.
           </p>
         </div>
       </div>
 
-      {/* Form */}
-      <div className="glass-card p-8 md:p-14 rounded-[2.5rem]">
+      {/* Glass Form */}
+      <div className="backdrop-blur-xl bg-white/60 border border-white/30 shadow-xl rounded-3xl p-5 sm:p-8 md:p-12">
         <form onSubmit={handleSubmit} className="space-y-8">
           {/* Basic Info */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <input
               required
               type="text"
               placeholder="Recipe Title"
-              className="md:col-span-2 w-full px-5 py-4 rounded-xl border"
               value={formData.title}
               onChange={(e) =>
                 setFormData({ ...formData, title: e.target.value })
               }
+              className="md:col-span-2 w-full px-5 py-4 rounded-xl border border-slate-200 bg-white/70"
             />
 
             <input
               required
               type="number"
-              placeholder="Prep Time"
+              placeholder="Prep Time (mins)"
               value={formData.prepTime}
               onChange={(e) =>
                 setFormData({ ...formData, prepTime: e.target.value })
               }
-              className="w-full px-5 py-4 rounded-xl border"
+              className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-white/70"
             />
 
             <input
               required
               type="number"
-              placeholder="Cook Time"
+              placeholder="Cook Time (mins)"
               value={formData.cookTime}
               onChange={(e) =>
                 setFormData({ ...formData, cookTime: e.target.value })
               }
-              className="w-full px-5 py-4 rounded-xl border"
+              className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-white/70"
             />
 
             <input
@@ -174,17 +168,17 @@ const RecipeForm = () => {
               onChange={(e) =>
                 setFormData({ ...formData, servings: e.target.value })
               }
-              className="w-full px-5 py-4 rounded-xl border"
+              className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-white/70"
             />
 
             <input
               type="text"
-              placeholder="Tags"
+              placeholder="Tags (comma separated)"
               value={formData.tags}
               onChange={(e) =>
                 setFormData({ ...formData, tags: e.target.value })
               }
-              className="w-full px-5 py-4 rounded-xl border"
+              className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-white/70"
             />
 
             <input
@@ -194,7 +188,7 @@ const RecipeForm = () => {
               onChange={(e) =>
                 setFormData({ ...formData, photoUrl: e.target.value })
               }
-              className="md:col-span-2 w-full px-5 py-4 rounded-xl border"
+              className="md:col-span-2 w-full px-5 py-4 rounded-xl border border-slate-200 bg-white/70"
             />
 
             <input
@@ -204,46 +198,56 @@ const RecipeForm = () => {
               onChange={(e) =>
                 setFormData({ ...formData, videoUrl: e.target.value })
               }
-              className="md:col-span-2 w-full px-5 py-4 rounded-xl border"
+              className="md:col-span-2 w-full px-5 py-4 rounded-xl border border-slate-200 bg-white/70"
             />
           </div>
 
           {/* Ingredients */}
           <div>
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-5">
               <h2 className="text-2xl font-bold">Ingredients</h2>
+
               <button
                 type="button"
                 onClick={handleAddIngredient}
-                className="bg-sky-100 px-4 py-2 rounded-full flex items-center gap-2"
+                className="bg-sky-100 hover:bg-sky-200 px-4 py-3 rounded-full flex items-center justify-center gap-2 font-semibold"
               >
-                <FaPlus /> Add
+                <FaPlus /> Add Ingredient
               </button>
             </div>
 
             {ingredients.map((item, index) => (
-              <div key={index} className="flex gap-3 mb-3">
+              <div
+                key={index}
+                className="flex flex-col md:flex-row gap-3 mb-4"
+              >
                 <input
                   placeholder="Quantity"
                   value={item.quantity}
                   onChange={(e) =>
-                    handleIngredientChange(index, 'quantity', e.target.value)
+                    handleIngredientChange(
+                      index,
+                      'quantity',
+                      e.target.value
+                    )
                   }
-                  className="w-1/3 px-4 py-3 rounded-xl border"
+                  className="w-full md:w-1/3 px-4 py-4 rounded-xl border border-slate-200 bg-white/70"
                 />
+
                 <input
                   placeholder="Ingredient"
                   value={item.name}
                   onChange={(e) =>
                     handleIngredientChange(index, 'name', e.target.value)
                   }
-                  className="flex-1 px-4 py-3 rounded-xl border"
+                  className="flex-1 px-4 py-4 rounded-xl border border-slate-200 bg-white/70"
                 />
+
                 {ingredients.length > 1 && (
                   <button
                     type="button"
                     onClick={() => handleRemoveIngredient(index)}
-                    className="px-4 bg-red-100 rounded-xl"
+                    className="h-14 md:w-14 bg-red-100 hover:bg-red-200 rounded-xl flex items-center justify-center"
                   >
                     <FaTrash />
                   </button>
@@ -254,34 +258,38 @@ const RecipeForm = () => {
 
           {/* Steps */}
           <div>
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-5">
               <h2 className="text-2xl font-bold">Instructions</h2>
+
               <button
                 type="button"
                 onClick={handleAddStep}
-                className="bg-sky-100 px-4 py-2 rounded-full flex items-center gap-2"
+                className="bg-sky-100 hover:bg-sky-200 px-4 py-3 rounded-full flex items-center justify-center gap-2 font-semibold"
               >
                 <FaPlus /> Add Step
               </button>
             </div>
 
             {steps.map((step, index) => (
-              <div key={index} className="flex gap-3 mb-3">
+              <div
+                key={index}
+                className="flex flex-col md:flex-row gap-3 mb-4"
+              >
                 <textarea
-                  rows="3"
+                  rows="4"
                   placeholder={`Step ${index + 1}`}
                   value={step}
                   onChange={(e) =>
                     handleStepChange(index, e.target.value)
                   }
-                  className="flex-1 px-4 py-3 rounded-xl border"
+                  className="flex-1 px-4 py-4 rounded-xl border border-slate-200 bg-white/70 resize-none"
                 />
 
                 {steps.length > 1 && (
                   <button
                     type="button"
                     onClick={() => handleRemoveStep(index)}
-                    className="px-4 bg-red-100 rounded-xl"
+                    className="h-14 md:w-14 bg-red-100 hover:bg-red-200 rounded-xl flex items-center justify-center"
                   >
                     <FaTrash />
                   </button>
@@ -293,7 +301,7 @@ const RecipeForm = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-primary text-white font-bold text-xl py-5 rounded-2xl"
+            className="w-full bg-primary hover:bg-primary-dark text-white font-bold text-lg sm:text-xl py-4 sm:py-5 rounded-2xl transition-all"
           >
             {submitting ? 'Publishing...' : 'Publish Recipe'}
           </button>
