@@ -108,9 +108,10 @@ const Profile = () => {
       localStorage.setItem('user', JSON.stringify(res.data));
 
       setEditing(false);
-      alert('Profile updated successfully');
+      setProfilePicture(null);
+      setFileName('No image selected');
 
-      window.location.reload();
+      alert('Profile updated successfully');
     } catch (error) {
       console.log(error);
       alert('Profile update failed');
@@ -119,8 +120,8 @@ const Profile = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center py-20">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-primary"></div>
+      <div className="flex justify-center items-center py-20">
+        <div className="animate-spin rounded-full h-14 w-14 border-4 border-slate-200 border-t-primary"></div>
       </div>
     );
   }
@@ -130,116 +131,132 @@ const Profile = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4">
-      <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 flex flex-col md:flex-row items-center md:items-start gap-8 mb-8">
-        <div className="w-32 h-32 md:w-48 md:h-48 rounded-full bg-gray-100 border-4 border-white shadow-lg overflow-hidden flex-shrink-0 flex items-center justify-center text-gray-300 text-6xl">
-          {profile.profilePicture ? (
-            <img
-              src={profile.profilePicture}
-              alt="Profile"
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <FaUserCircle />
-          )}
+    <div className="max-w-6xl mx-auto px-4 pb-12">
+      {/* Banner */}
+      <div className="relative rounded-[2.5rem] overflow-hidden mb-12 shadow-2xl mt-4">
+        <div className="absolute top-0 left-0 right-0 h-48 md:h-64 z-0">
+          <img
+            src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg"
+            alt=""
+            className="w-full h-full object-cover brightness-[0.7]"
+          />
         </div>
 
-        <div className="flex-1 w-full text-center md:text-left">
-          <h1 className="text-4xl font-extrabold text-gray-900 mb-3">
-            {profile.username}
-          </h1>
+        {/* Profile Card */}
+        <div className="relative z-10 mt-24 md:mt-32 mx-4 md:mx-8 mb-8 bg-white/90 backdrop-blur-md p-8 md:p-12 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start gap-8">
+          <div className="w-32 h-32 md:w-48 md:h-48 rounded-full bg-white border-4 border-white shadow-xl overflow-hidden flex items-center justify-center text-slate-300 text-6xl -mt-16 md:-mt-20">
+            {profile.profilePicture ? (
+              <img
+                src={profile.profilePicture}
+                alt="Profile"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <FaUserCircle className="text-slate-200" />
+            )}
+          </div>
 
-          {editing ? (
-            <div className="space-y-4">
-              {/* Custom File Upload */}
-              <label className="block cursor-pointer">
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                  className="hidden"
+          <div className="flex-1 w-full text-center md:text-left">
+            <h1 className="text-4xl md:text-5xl font-black text-slate-800 mb-4">
+              {profile.username}
+            </h1>
+
+            {editing ? (
+              <div className="space-y-4">
+                <label className="block cursor-pointer">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+
+                  <div className="border-2 border-dashed border-primary bg-primary/5 hover:bg-primary/10 rounded-2xl p-6 text-center transition">
+                    <FaUpload className="mx-auto text-3xl text-primary mb-3" />
+                    <p className="font-bold text-slate-700">
+                      Click to choose profile image
+                    </p>
+                    <p className="text-sm text-slate-500 mt-2">{fileName}</p>
+                  </div>
+                </label>
+
+                <textarea
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
+                  placeholder="Write your bio..."
+                  className="w-full border border-slate-300 rounded-2xl px-5 py-4 min-h-[120px]"
                 />
 
-                <div className="border-2 border-dashed border-orange-400 bg-orange-50 hover:bg-orange-100 transition rounded-2xl p-5 flex flex-col items-center justify-center text-center">
-                  <FaUpload className="text-orange-500 text-2xl mb-2" />
-                  <p className="font-semibold text-gray-700">
-                    Click to choose profile image
-                  </p>
-                  <p className="text-sm text-gray-500 mt-1">{fileName}</p>
-                </div>
-              </label>
-
-              <textarea
-                value={bio}
-                onChange={(e) => setBio(e.target.value)}
-                placeholder="Write your bio..."
-                className="w-full border rounded-xl px-4 py-3 min-h-[120px]"
-              />
-
-              <button
-                onClick={saveProfile}
-                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl flex items-center gap-2"
-              >
-                <FaSave />
-                Save Profile
-              </button>
-            </div>
-          ) : (
-            <>
-              <p className="text-gray-500 mb-6">
-                {profile.bio || 'No bio available'}
-              </p>
-
-              {isOwnProfile && (
                 <button
-                  onClick={() => setEditing(true)}
-                  className="bg-sky-500 hover:bg-sky-600 text-white px-5 py-3 rounded-xl flex items-center gap-2 mb-6"
+                  onClick={saveProfile}
+                  className="bg-primary text-white px-8 py-4 rounded-full font-bold flex items-center gap-2"
                 >
-                  <FaEdit />
-                  Edit Profile
+                  <FaSave />
+                  Save Profile
                 </button>
-              )}
-            </>
-          )}
-
-          <div className="flex justify-center md:justify-start gap-8 font-medium flex-wrap">
-            <div className="text-center">
-              <span className="block text-2xl font-bold text-gray-900">
-                {recipes.length}
-              </span>
-              <span className="text-gray-500 text-sm">Published</span>
-            </div>
-
-            {isOwnProfile && (
-              <div className="text-center">
-                <span className="block text-2xl font-bold text-gray-900">
-                  {profile.savedRecipes?.length || 0}
-                </span>
-                <span className="text-gray-500 text-sm">Saved</span>
               </div>
+            ) : (
+              <>
+                <p className="text-slate-600 text-lg mb-6">
+                  {profile.bio || 'No bio available'}
+                </p>
+
+                {isOwnProfile && (
+                  <button
+                    onClick={() => setEditing(true)}
+                    className="bg-slate-800 text-white px-6 py-3 rounded-full font-bold flex items-center gap-2"
+                  >
+                    <FaEdit />
+                    Edit Profile
+                  </button>
+                )}
+              </>
             )}
 
-            <div className="text-center">
-              <span className="block text-2xl font-bold text-gray-900">
-                {profile.followers?.length || 0}
-              </span>
-              <span className="text-gray-500 text-sm">Followers</span>
+            <div className="flex justify-center md:justify-start gap-10 flex-wrap pt-6 border-t border-slate-200 mt-8">
+              <div className="text-center">
+                <span className="block text-3xl font-black">
+                  {recipes.length}
+                </span>
+                <span className="text-sm text-slate-500 uppercase">
+                  Published
+                </span>
+              </div>
+
+              {isOwnProfile && (
+                <div className="text-center">
+                  <span className="block text-3xl font-black">
+                    {profile.savedRecipes?.length || 0}
+                  </span>
+                  <span className="text-sm text-slate-500 uppercase">Saved</span>
+                </div>
+              )}
+
+              <div className="text-center">
+                <span className="block text-3xl font-black">
+                  {profile.followers?.length || 0}
+                </span>
+                <span className="text-sm text-slate-500 uppercase">
+                  Followers
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex border-b border-gray-200 mb-8 flex-wrap">
+      {/* Tabs */}
+      <div className="flex border-b-2 border-slate-100 mb-10 flex-wrap">
         <button
           onClick={() => setActiveTab('published')}
-          className={`px-8 py-4 font-bold text-lg transition border-b-4 ${
+          className={`px-8 py-5 font-bold border-b-4 ${
             activeTab === 'published'
               ? 'border-primary text-primary'
-              : 'border-transparent text-gray-500'
+              : 'border-transparent text-slate-400'
           }`}
         >
-          <div className="flex items-center">
-            <FaBookOpen className="mr-2" />
+          <div className="flex items-center gap-2">
+            <FaBookOpen />
             Published Recipes
           </div>
         </button>
@@ -247,20 +264,21 @@ const Profile = () => {
         {isOwnProfile && (
           <button
             onClick={() => setActiveTab('saved')}
-            className={`px-8 py-4 font-bold text-lg transition border-b-4 ${
+            className={`px-8 py-5 font-bold border-b-4 ${
               activeTab === 'saved'
                 ? 'border-primary text-primary'
-                : 'border-transparent text-gray-500'
+                : 'border-transparent text-slate-400'
             }`}
           >
-            <div className="flex items-center">
-              <FaBookmark className="mr-2" />
+            <div className="flex items-center gap-2">
+              <FaBookmark />
               Saved Favorites
             </div>
           </button>
         )}
       </div>
 
+      {/* Recipe Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {activeTab === 'published' &&
           recipes.map((recipe) => (
@@ -280,22 +298,22 @@ const Profile = () => {
 const RecipeCard = ({ recipe }) => (
   <Link
     to={`/recipe/${recipe._id}`}
-    className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full"
+    className="group overflow-hidden flex flex-col h-full rounded-3xl bg-white shadow-md"
   >
-    <div className="h-48 bg-gray-200 overflow-hidden">
+    <div className="h-56 bg-slate-100 overflow-hidden">
       {recipe.photos?.[0] ? (
         <img
           src={recipe.photos[0]}
           alt={recipe.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
         />
       ) : (
         <div className="w-full h-full bg-slate-100"></div>
       )}
     </div>
 
-    <div className="p-5 flex-grow">
-      <h3 className="text-lg font-bold text-gray-800 line-clamp-2 group-hover:text-primary transition">
+    <div className="p-6">
+      <h3 className="text-xl font-bold text-slate-800">
         {recipe.title}
       </h3>
     </div>

@@ -41,13 +41,13 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
+    <nav className="glass-effect sticky top-0 z-50 transition-all duration-300">
       <div className="container mx-auto px-4 py-3 flex justify-between items-center">
         
         {/* Logo */}
         <Link
           to="/"
-          className="flex items-center text-orange-500 font-bold text-xl md:text-2xl"
+          className="flex items-center text-primary font-black text-2xl tracking-tight hover:scale-105 transition-transform"
         >
           <FaUtensils className="mr-2" />
           RecipeShare
@@ -57,7 +57,7 @@ const Navbar = () => {
         <div className="hidden md:flex items-center space-x-6">
           <Link
             to="/"
-            className="text-gray-600 hover:text-orange-500 transition"
+            className="text-slate-600 font-medium hover:text-primary transition-colors"
           >
             Discover
           </Link>
@@ -66,14 +66,14 @@ const Navbar = () => {
             <>
               <Link
                 to="/recipe/new"
-                className="text-gray-600 hover:text-orange-500 transition"
+                className="text-slate-600 font-medium hover:text-primary transition-colors"
               >
                 Share Recipe
               </Link>
 
               <Link
                 to="/meal-planner"
-                className="text-gray-600 hover:text-orange-500 transition"
+                className="text-slate-600 font-medium hover:text-primary transition-colors"
               >
                 Meal Planner
               </Link>
@@ -99,17 +99,17 @@ const Navbar = () => {
                 </button>
 
                 {profileOpen && (
-                  <div className="absolute right-0 mt-2 w-44 bg-white border rounded-lg shadow-lg">
+                  <div className="absolute right-0 mt-3 w-48 glass-effect rounded-2xl overflow-hidden py-2 origin-top-right animate-in fade-in zoom-in duration-200">
                     <Link
                       to="/profile"
                       onClick={() => setProfileOpen(false)}
-                      className="block px-4 py-3 hover:bg-gray-50"
+                      className="block px-5 py-2.5 text-slate-700 font-medium hover:bg-primary/10 hover:text-primary transition-colors"
                     >
                       My Profile
                     </Link>
                     <button
                       onClick={handleLogout}
-                      className="w-full text-left px-4 py-3 text-red-500 hover:bg-gray-50"
+                      className="w-full text-left px-5 py-2.5 text-rose-500 font-medium hover:bg-rose-50 transition-colors"
                     >
                       Logout
                     </button>
@@ -121,13 +121,13 @@ const Navbar = () => {
             <>
               <Link
                 to="/login"
-                className="text-gray-600 hover:text-orange-500 transition"
+                className="text-slate-600 font-medium hover:text-primary transition-colors"
               >
                 Login
               </Link>
               <Link
                 to="/register"
-                className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-full"
+                className="bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all hover:-translate-y-0.5"
               >
                 Sign Up
               </Link>
