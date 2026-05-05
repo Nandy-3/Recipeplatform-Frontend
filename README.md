@@ -60,51 +60,7 @@ src/
 └── index.css
 ```
 
----
-
-## Installation
-
-### 1. Clone repository
-
-```bash
-git clone <your-github-repo-url>
-```
-
-### 2. Navigate to frontend folder
-
-```bash
-cd frontend
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Run development server
-
-```bash
-npm run dev
-```
-
-App runs on:
-
-```bash
-http://localhost:5173
-```
-
----
-
-## Environment Variables
-
-Create `.env` file inside frontend folder:
-
-```env
-VITE_API_URL=https://recipeplatform-backend.onrender.com
-```
-
----
+--
 
 ## Available Pages
 
